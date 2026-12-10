@@ -2,6 +2,8 @@
 
 An analysis of 5,000 inbound calls to a telecom support queue, exploring what the data can and cannot say about agent performance. Built with Python (pandas) for cleaning and Power BI for the dashboard.
 
+![Dashboard](Dashboard.png)
+
 ## The data
 
 - Source: PwC Switzerland's "Call Center Dataset" (client: PhoneNow, a telecom), built for PwC's Power BI virtual case experience. This copy came from a public GitHub re-upload: https://github.com/umairnaeem123/PWC-Virtual-internship
@@ -43,7 +45,7 @@ The resolution rate has two honest versions. 89.94% is the fair one, measured on
 
 **Every call topic is the same size.** Streaming 1,022, Technical Support 1,019, Payment related 1,007, Admin Support 976, Contract related 976. Five topics inside 46 calls of each other. Real contact centres spike by topic with promotions and outages; an even split is the fingerprint of generated data.
 
-**The arrival pattern is flat.** Between 9:00 and 17:00 call volume moves only from 499 to 594 calls per hour, about 19%. A real centre has a morning surge and a lunch dip. The steep drop at hour 18 is 14 calls in the first minute before the 18:00 close, not an hour of work, so the chart is filtered to hours 9 to 17.
+**The arrival pattern is flat.** Between 9:00 and 17:00 call volume moves only from 499 to 594 calls per hour, about 19%. A real centre has a morning surge and a lunch dip. The steep drop at hour 18 is 14 calls in the first minute before the 18:00 close, not an hour of work, so the chart is filtered to hours 9 to 17 and the y axis starts at zero.
 
 **Resolution and satisfaction do not move together.** Resolved calls average 3.40 and unresolved calls 3.43, a 0.03 difference on a 5-point scale (n = 3,646 vs 408). In real life a fixed problem raises the score. This is a descriptive difference only, and it is too small to support any claim about how the data were generated.
 
@@ -64,10 +66,10 @@ The resolution rate has two honest versions. 89.94% is the fair one, measured on
 
 ## Files
 
-- `calls.csv` - the raw download.
-- `calls_clean.csv` - cleaned export used by Power BI: Hour, Weekday, Abandoned, ResolvedFlag and TalkSec added, duration column replaced by seconds.
-- `call_centre_analysis.ipynb` - the pandas notebook, question by question.
-- `Project3_CallCentre.pbix` - the Power BI dashboard.
+- `analysis.ipynb` - the pandas notebook, question by question, with outputs.
+- `Dashboard.pbix` - the Power BI dashboard file.
+- `Dashboard.png` - a screenshot of the finished dashboard.
+- The raw and cleaned CSVs are not included here, because the source re-upload carries no stated licence. `analysis.ipynb` reads `calls.csv`, which can be downloaded from the source link above.
 
 ## Tools
 
